@@ -285,3 +285,34 @@
     try { localStorage.setItem('yl-notice-closed', '1'); } catch (e) {}
   });
 })();
+
+/* Awareness Week countdown. The page supplies the target in Israel time. */
+(function () {
+  var clock = document.querySelector('[data-countdown]');
+  if (!clock) return;
+  var target = Date.parse(clock.getAttribute('data-countdown'));
+  if (!Number.isFinite(target)) return;
+  var numbers = clock.querySelectorAll('strong');
+
+  function tick() {
+    var remaining = Math.ceil((target - Date.now()) / 1000);
+    if (remaining <= 0) {
+      clock.hidden = true;
+      return;
+    }
+
+    var values = [
+      Math.floor(remaining / 86400),
+      Math.floor(remaining / 3600) % 24,
+      Math.floor(remaining / 60) % 60,
+      remaining % 60
+    ];
+    numbers.forEach(function (number, index) {
+      number.textContent = String(values[index]).padStart(2, '0');
+    });
+    clock.hidden = false;
+    window.setTimeout(tick, 1000);
+  }
+
+  tick();
+})();

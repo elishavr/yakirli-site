@@ -929,3 +929,6 @@ html.a11y-contrast .mortality-table th.col24,html.a11y-contrast .mortality-table
   .mainnav > ul > li > a, .mainnav > ul > li > .sub-name { padding-inline: 6px; font-size: 15px; }
   .mainnav > ul > li.nav-cta > a.btn { padding-inline: 14px; }
 }
+
+.aw-countdown { margin: 20px 0 0; text-align: center; font-variant-numeric: tabular-nums; }
+.aw-countdown-unit { display: inline-block; margin-inline: 0.35em; }
