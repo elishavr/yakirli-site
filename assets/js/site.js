@@ -316,3 +316,13 @@
 
   tick();
 })();
+
+/* Awareness Week calendar strip: highlight today's date during the week (Israel time). */
+(function () {
+  var days = document.querySelectorAll('.aw-day');
+  if (!days.length) return;
+  var p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jerusalem', day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(new Date());
+  function v(t) { return +p.filter(function (x) { return x.type === t; })[0].value; }
+  if (v('year') !== 2027 || v('month') !== 4) return;
+  days.forEach(function (d) { if (+d.getAttribute('data-day') === v('day')) d.classList.add('today'); });
+})();
