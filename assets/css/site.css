@@ -941,3 +941,19 @@ html.a11y-contrast .mortality-table th.col24,html.a11y-contrast .mortality-table
 .aw-days { display: flex; gap: 8px; justify-content: center; direction: ltr; }
 .aw-day { flex: 1; max-width: 84px; text-align: center; background: var(--teal, #0f9a8a); color: #fff; border-radius: 8px; padding: 12px 0; font-size: clamp(22px, 4.5vw, 34px); font-weight: 800; }
 .aw-day.today { outline: 4px solid #f4b400; }
+
+/* ---- הקלת עומס (אושר 31.12.2026): רשת מיזמים בבית, שלבים מקופלים בהיום השמיני ---- */
+.circlesec .circle-copy .lead { margin-bottom: 0; }
+.pgrid { list-style: none; padding: 0; margin: 0; }
+.pgrid .card h3 { margin-bottom: 6px; }
+.flowlist { list-style: none; padding: 0; margin: 0 auto; max-width: 780px; display: grid; gap: 10px; }
+.fstep { background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.fstep > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 14px; padding: 14px 18px; font-weight: 700; font-size: 18px; color: var(--navy); }
+.fstep > summary::-webkit-details-marker { display: none; }
+.fstep > summary::after { content: "+"; margin-inline-start: auto; font-size: 22px; color: var(--teal-dk, #1f6f6b); }
+.fstep[open] > summary::after { content: "−"; }
+.fstep > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.fstep .num { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 15px; flex: none; }
+.fstep .fbody { padding: 0 62px 16px 18px; }
+.fstep .fbody p, .fstep .fbody ul { margin: 0; }
+.flowhint { text-align: center; color: var(--muted, #5b6b78); font-size: 15px; margin-top: 14px; }
